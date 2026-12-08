@@ -135,21 +135,22 @@ const WARNING: &str = "Warning: unknown field: bogus_field\n  at resources.jobs.
 fn fake_cli(dir: &Path, stderr: &str, exit_code: i32) -> (std::path::PathBuf, (&'static str, String)) {
     std::fs::write(dir.join("stderr.txt"), stderr).unwrap();
     std::fs::write(dir.join("exit.txt"), exit_code.to_string()).unwrap();
-    let debug_dir = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_path_buf();
-    let exe = debug_dir
-        .join("examples")
-        .join(format!("fake-databricks{}", std::env::consts::EXE_SUFFIX));
-    assert!(
-        exe.exists(),
-        "{} is missing: run `cargo test` (it builds examples)",
-        exe.display()
-    );
+    // Examples land in `target/<profile>/examples`. Test binaries used to sit in
+    // `target/<profile>/deps`, but newer Cargo puts them deeper (under
+    // `target/<profile>/build/<package>/<hash>/`), so search the test binary's ancestors.
+    let name = format!("fake-databricks{}", std::env::consts::EXE_SUFFIX);
+    let test_exe = std::env::current_exe().unwrap();
+    let exe = test_exe
+        .ancestors()
+        .skip(1)
+        .map(|ancestor| ancestor.join("examples").join(&name))
+        .find(|candidate| candidate.is_file())
+        .unwrap_or_else(|| {
+            panic!(
+                "examples/{name} not found above {}: run `cargo test` (it builds examples)",
+                test_exe.display()
+            )
+        });
     (exe, ("FAKE_DATABRICKS_DIR", dir.display().to_string()))
 }
 
