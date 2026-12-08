@@ -7,7 +7,7 @@ All notable changes are listed here. One version covers the extension and `datab
 ### Changed
 - `databricks-bundle-ls` uses `lsp-types` 0.97 (file URIs are still built and parsed with the `url` crate, so Windows paths behave as before).
 - `databricks-bundle-ls` dependency updates: `serde_json` 1.0.154, `url` 2.5.9, `form_urlencoded` 1.2.3.
-- CI runs against Databricks CLI v1.28.0 (was v1.18.0), and the dev environment moves to PySpark 4.3 and databricks-sdk 0.171.
+- CI runs against Databricks CLI v1.28.0 (was v1.18.0), and the dev environment moves to PySpark 4.3 and databricks-sdk 0.172.
 
 ## [0.2.3] - 2026-09-27
 
