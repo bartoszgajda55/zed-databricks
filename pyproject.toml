@@ -10,14 +10,14 @@ dependencies = []
 dev = [
     "pytest>=9.2.0",
     "jsonschema>=4.23",
-    "pyyaml>=6.0.4",
-    "regex>=2026.12.2",
+    "pyyaml>=6.0.5",
+    "regex>=2026.12.31",
     "pyspark[connect]>=4.3.0",
     "chispa>=0.10",
-    "basedpyright>=1.40.2",
-    "ruff>=0.17.6",
-    "databricks-sdk>=0.172.0",
-    "debugpy>=1.8.22",
+    "basedpyright>=1.40.3",
+    "ruff>=0.17.8",
+    "databricks-sdk>=0.180.0",
+    "debugpy>=1.8.23",
 ]
 
 [tool.uv]
